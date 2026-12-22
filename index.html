@@ -20,7 +20,6 @@ button{background:#b3202a;color:#fff;border:0;cursor:pointer}
 .b{position:fixed;pointer-events:none;font-size:22px;animation:f 1.6s ease-out forwards}
 @keyframes f{to{translate:var(--x) var(--y);rotate:540deg;opacity:0}}
 #r ul{text-align:left;padding-left:20px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.b{display:none}}
 #deco{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 #lights{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #06221a}
 #lights i{width:11px;height:16px;border-radius:50%;background:currentColor;box-shadow:0 0 12px 3px currentColor;animation:tw 1.2s infinite alternate}
@@ -70,6 +69,7 @@ h1,#h,#welcome p{letter-spacing:.5px}
 #sled p{font-size:1.2rem}
 #sled button{width:auto;padding:8px 24px;background:#b3202a}
 #sled[hidden]{display:none}
+#play[hidden]{display:none}
 #gifts{display:flex;gap:10px;border-top:3px solid #7a4a24}
 #gifts button{background:none;color:#23180f;padding:0;font-size:.85rem}
 #gifts svg{width:100%;height:100px;display:block;transform-origin:50% 0}
@@ -83,7 +83,6 @@ h1,#h,#welcome p{letter-spacing:.5px}
 h1{animation:bob 2s ease-in-out infinite alternate}
 @keyframes bob{to{translate:0 -5px}}
 #r:not([hidden]) #to{animation:in 1s cubic-bezier(.2,2,.4,1) .2s backwards}
-@media (prefers-reduced-motion:reduce){.sn{display:none}}
 #dots{display:flex;gap:8px}
 #dots button{margin:0;padding:8px 0;background:#f0e6d2;font-size:1.2rem}
 #dots button[aria-current]{background:#1f7a4d}
@@ -109,7 +108,7 @@ body:has(#r:not([hidden])) .foot{display:none}
 body:has(#r:not([hidden])) .top{min-height:14vh}
 #note{position:fixed;inset:0;z-index:6;margin:auto;width:min(88vw,360px);height:fit-content;max-height:80vh;overflow:auto;background:#fffaf0;border:4px dashed #b3202a;padding:16px;box-shadow:0 0 0 100vmax #000a}
 #note[hidden]{display:none}
-</style></head><body><div id="deco" aria-hidden="true"><div id="lights"></div></div><div id="welcome"><div class="half"></div><div class="half r"></div><p>Merry Christmas!</p><button type="button">Pull the ribbon 🎀</button></div><div id="sled" hidden><video src="sled.mp4" muted playsinline preload="auto"></video><p>Ho ho ho! Santa needs your help! 🎅</p><button type="button" id="skip">Skip ➜</button></div><img class="top" src="window.jpg" alt="Three elves peeping over a window sill"><main>
+</style></head><body><div id="deco" aria-hidden="true"><div id="lights"></div></div><div id="welcome"><div class="half"></div><div class="half r"></div><p>Merry Christmas!</p><button type="button">Pull the ribbon 🎀</button></div><div id="sled" hidden><video src="sled.mp4" playsinline preload="auto"></video><p>Ho ho ho! Santa needs your help! 🎅</p><button type="button" id="play" hidden>▶ Play Santa</button><button type="button" id="skip">Skip ➜</button></div><img class="top" src="window.jpg" alt="Three elves peeping over a window sill"><main>
 <h1>🎄 Secret Santa 🎅</h1>
 <form id="f"><p>Psst! 🤫 Santa left a secret for you.</p>
 <select id="n" aria-label="Your name" required><option value="">Select your name</option></select>
@@ -142,13 +141,16 @@ for(let i=0;i<12;i++){const e=document.createElement('i');e.style.color=['#ff4d4
 const D={"Akarsh": ["A5iDNf12WM8bBUz4JOE9QA==", "No+/pqAl3lk6uNjH", "Q7hTV2K8Jf2sDQTPJQcmTVPT95bK4ShuH1zQgEtY6hkPuqv/6SFnB/WIauwUll5EbGtPGKI+7An3X8XkyZbQi3iHysb8YKxkOWKzchBK2gTT/JAeifKEDVusUAXMCa9fKQYRewFD4AwYnwwD+WXVZ7w2YNEc5QsqYt8nY8AMe9CsJAUBfnM6PUAhM9wJ0w3von/+CZTLHzzwXQKhyoz5BApQd3xnUIvWYszSUtYcQWFhf/4wu1p8d4XN5A=="], "Shriya": ["junfGSVqNFF8BuxyRxLgcA==", "U48qae/S/SozG+i7", "F2WjUme4FBcgewHzL8uLxrCXyA5rV5atZXRG2J+aJiOeUPnlJEsGOzbAfMM3aMkK6AeOyOX0hcB9y8Anii4yVUq3R1lfg651jMhegole0LgXpF5M7j6baPxsZqG/ItxxcRRUpU2+QpQMPTMHmrSoytbgS4lxXJhJKJK4gVu3SgTaFycJ08+Wa+rN/ClcEjfHsGz90NJQn2Wa93aj1lShSGZW0PTqR1dbqbGor52F6373B6IkFS+3Tw=="], "Sesha Sai": ["JtfgmOocscL82Sk8Hg7UiQ==", "8IQi3TgY5rY1YiuS", "eUmWsqcQqaEOcELE+/rhT5GX/WUf0lj3Og2FGgcL2fJjShw2GWdQCoQFXI2GPTJYc7g9bQr0o0et039YJsy/0INwgUdqtrEXrUOiyUG+r2rx3i/wspYgB788higTxRkssF+9smpxd2J5SRCHjeoto2+pUsbg5cC0PxIdmud91F2U/YVF4ZP4VcY+mr7xRn5aU51BicozTJs+PsYwbzkROHJ319HA5SzB40Dyyte2vxS2knDrSHWGjEhKLP9WKZYX6hDH"], "Ashmita": ["GdMDL3eWaokztXlAFxUdsA==", "mdfhvCOulh4Vwmim", "+5UOZxzSpGTwUxfH2QDdjccpyJuBYSfwUz5QCVkhA96Kd7eQm2ROfAYsRsz53gYjP5tHmH+vOZ9TTvRvTZ8XP0YZLw0n2lmN7sH5yegh2SJ5UF+ZixD19fjcpHPAA5xLMt5stRZ0ifnNtReZDc24AH1/OmB8uWprUZoYSr8hd89ZwisqdNrve8Cf18kWWlZZewflMznn90tRRjNuwfea8krbrhid1q9f7wwZBL4jXcFO+lJT+XOhoDViZcuD3RncpkAHwXnQ"], "Nihal": ["gv7Dr3MK4GC8DuN2iiHOgQ==", "FYKIIRlaQhvCXOtk", "TfZ1H742dwqQROM4Bx5WwAyE0TwdQkUCExb/ILauWXPKWb9xgdP3cr2ZaN8YeXRqQ78hJ/nSZ3+1a1RrIPSEnjl1QFBKqrxaitZ7Vq8diRuu2bMSUbeP9zSBlN3EFZAhKLV38QhUrvhqCBoOE/9beGyuzvzEhs5y9njDjtlDxhCsY7ytHVUWy3gonQGejId5NhsDwJSGiL/29WY5E+fw/VU0gQwUqtZN13pT8lDNMRT7aYYgjyUzew=="], "Harshini": ["sBg6Y5p8mjvLDazOGnnQfQ==", "vpXLU2VkWzbGYbIG", "FZptRp2MvZ9yP5LDLOiw2CF9PZOAXEFVVOXl9ptp/pjDyxvv9GVQ9QdN6+S0tnL2vSmzDo317hw1JcNsQfkTu0ugb0nRC9iSAlpxbcx7KHl6oBAUFVb8lQjJpHiyolyVtmgM3pH3mNROoiKNhfhC1vyWiHz9SPQR1atOl5xCj+RX1SF5kVyYep2e4OMg6hbbO3EJsvI3rMRqkBLsQAf6r0yStSN0ehkbcdKVBO03MuWw6T/qNu86c4+KC6THsEWER/Pjwg=="], "Balaji": ["792I4JExztDjMytVzo5EWQ==", "e4MTsNBNv9Nex64J", "UHv8CEsPk8beuVHqz8rrxaBC+FFXBR2m95ISlugSUyKeZ28LC0xTe0tpCgmQ0jQtUA1zs0RryQpkyfIPRaQvqgobkt/NXrw12KaW5yFBBmoQEzFBffu9cw6oTFA9KUPlGB3SUeyUQuawbmQzh5dTxY8Oz4Rwhk0XDKZ1hDsgLs9B/M+kmihVVyt2bf3UV/ucRFDS9XTtOo8tCRuSk6qwzTO9tgnxAfr66rH6Y1CU8Q=="], "Ramya": ["cboYN4HSX0R4Zus2miJkyA==", "fhsv0iOhDQ0KCaKh", "AsAbjonSu4bGD8I2UsIKixKh20at+D49he8jbERjhb1U1EA/qTSw/fudYkxgogqAhRYXV9cYdJq99tAuE3I9UEQ0wC2w9QORXgbi/h7RpBl025LqEmRj/tp26rZRBldk56csYXWTbodXe5jAVq6u73mvyPRi9EW+X6mrw04h1wDvwVOd9xUU7taILNivZvwwdCfO+QYmF3bZEBx2qbH0rG03kIIxZ9VOP+JHLOePxbFcRnAtyjOVTIsvv667WWIehPc9Bks="], "Ganesh": ["X6LFgjB2tKxamm7fDnXSBA==", "LUUDedh0FrowpyRV", "YH3H1VwbJEK5/dsKB5qA5mfaUr8gbreNcydvhNdT23j8xPyeIXum1L4ezHJ8lpk4RwpMNusG7pzufYk/J5GLDFoL90xynGBPBIzTXLGFSIiW1O/DyUrb39ThjW0tnPajhkuxtew+WwpfQ4Uzq26FtEH8ZbxEpPR15/BYWw6gXGBP15Vk8t9j04q7qxPI1dFZyq0liwhGrqg01og1D586+p7RxhKzc1DZeehDz3G9j66AT9G1qi7wrfHkVZoMxzylvBTdzBgzK9S31hBz05G4a1u8Sh8="], "Srija": ["azQMajHhvM1wob2UBKH1PA==", "Oz1GDcUikgCTzRak", "Ugkv95nIvNGgwcDodtaKLh4vdfzsqfLINP2Rl30LkEPQF8v1OJiETV+S9u97Jlb44L5w/eED5ulzJivIyPf2b3W8vTIml/N2ua7iEq/7N7zbIWnaUmQ9+wNEeiyKZ1hC/tfz2KW4HRhv3DkhewmOZ9f2Ck5ADFuLSfwkoXD7IxBLwTuo7KeL0y5T7p94rNmWG5CQyb80wb8FzI1lNb7BTE2Q31Bl4SJ+UtNDoD4sBw5LpzAaUBgeYqXtb9eaKNs2zls2qJvDhBF4D71rG80="], "V Sankar": ["1u5WDJyLsyKyWFh0anC+xA==", "vToAxPx7Uxo7e13Z", "+1fQXrU6DjHxkKTjXLAhA0zn8tJol5GzXkvvbvWUPNxErWWFO1/zKl9mHxMVtdTAGKTnn6YUuUrR1vBBUa8bOgohrhvW/4eNq1NVx9pyECF283+Xy/FFUAJePrreyYtYsDaNKNGDCpVo/NxqT/PtXuQgusXGYoPhaFi6kkrpLaWE42g/AczIhnL6uTIVjlt4pw38H2n8RrhQfHE2RaQ9PEFldwqQPw7cPjfJPYsdRApn8CsNrt2Ey07Oo4Hx3B9exQIiJcEfJs1Cis+i3zlDVytQpocTrxZR"], "Dr Srikanth": ["FppgXzO8/Lf3BM2jujIQow==", "hrNE1Ss8tDZ24qAJ", "tco095s8dH5j4UGuicjcMOS65q8YXIK9brVLavJbI7rCq8dzYFg6L+5kjflEg1X9G66JcWloTryrWSu/s3ayc7Y7Px9gSKh9cHOiENgdBvkxp7szVvox7WP3hgJ9Q+8QJiMzSG1KJBMk4IpCh2xk/R6g52zB3CkR7XodxknYFohXLEBSVhuxD+qBxxVZyojengbAfkS8QPVHegr4/20Jo0nrpQP1W9TmcLiApL6zuUN6ucyOp0NP8EOzZwEKZBsy+jZcgxTFb8aj6By3sG4dE4JMpdDRpuM="]},$=i=>document.getElementById(i),B=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 for(const n of Object.keys(D))$('n').add(new Option(n,n));
 let y0=null,opened=false;const W=$('welcome'),H=[...W.querySelectorAll('.half')];
-const openIt=()=>{if(opened)return;opened=true;H.forEach(h=>h.style.translate='');W.classList.add('open');setTimeout(()=>W.hidden=true,matchMedia('(prefers-reduced-motion:reduce)').matches?0:950)};
+const openIt=()=>{if(opened)return;opened=true;H.forEach(h=>h.style.translate='');W.classList.add('open');setTimeout(()=>W.hidden=true,950)};
 // pull down on the ribbon, or just tap
 W.onpointerdown=e=>{y0=e.clientY};
 W.onpointermove=e=>{if(y0===null||opened)return;const d=Math.max(0,e.clientY-y0);H.forEach(h=>{h.style.transition='none';h.style.translate='0 '+Math.min(d/3,40)+'px'});if(d>90){H.forEach(h=>h.style.transition='');openIt()}};
 W.onpointerup=W.onpointercancel=()=>{y0=null;if(!opened)H.forEach(h=>{h.style.transition='';h.style.translate=''})};
 W.onclick=openIt;
-$('f').addEventListener('submit',async ev=>{ev.preventDefault();$('e').textContent='';
+function unlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback';ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}}
+document.addEventListener('pointerup',unlock);
+$('f').addEventListener('submit',async ev=>{ev.preventDefault();$('e').textContent='';unlock();
+const vid=$('sled').querySelector('video');vid.muted=false;vid.play().then(()=>{if($('sled').hidden)vid.pause()}).catch(()=>{vid.muted=true});
 try{const [s,iv,ct]=D[$('n').value].map(B);
 const m=await crypto.subtle.importKey('raw',new TextEncoder().encode($('c').value.trim().toUpperCase()),'PBKDF2',false,['deriveKey']);
 const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:150000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['decrypt']);
@@ -156,7 +158,10 @@ const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'A
 $('to').textContent='🎁 '+o.to;$('d').innerText=`Gift limit: ${o.max}\n${o.when}\n${o.where}`;$('q').textContent='😄 '+o.q;$('a').textContent=o.a;$('ff').textContent=F[Object.keys(D).indexOf($('n').value)%F.length];
 $('f').hidden=true;let done=false;const go=()=>{if(done)return;done=true;v.pause();$('sled').hidden=true;$('p').hidden=false};
 const v=$('sled').querySelector('video');
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)go();else{scrollTo(0,0);$('sled').hidden=false;v.onended=go;v.onerror=go;$('skip').onclick=go;v.play().catch(go);setTimeout(go,10000)}}
+scrollTo(0,0);$('sled').hidden=false;v.onended=go;v.onerror=go;$('skip').onclick=go;v.currentTime=0;
+const late=()=>setTimeout(go,11000);
+// if the phone blocks it, offer a play button instead of skipping the video
+v.play().then(late).catch(()=>{v.muted=true;v.play().then(late).catch(()=>{const b=$('play');b.hidden=false;b.onclick=()=>{b.hidden=true;v.play().then(late).catch(go)}})})}
 catch{$('e').textContent='🚫 Naughty! That code does not match this name. Try again.'}});
 let pulls=0;$('k').onclick=()=>{const k=$('k'),r=k.getBoundingClientRect();
 if(++pulls<3){k.style.animation='none';k.classList.remove('tug');void k.offsetWidth;k.style.animation='';k.classList.add('tug');
